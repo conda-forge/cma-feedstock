@@ -1,13 +1,13 @@
 {% set name = "cma" %}
-{% set version = "4.0.0" %}
+{% set version = "4.6.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: fd28ce56983bf2fca0e614189d60134ebb80bf604f070d1ea095ea4e856f13a5
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 0445d917d17d0a67f32564ac3f5abfe31bf52bd94cda5a54826a6f13efa83a18
 
 build:
   number: 0
@@ -17,16 +17,22 @@ build:
 requirements:
   host:
     - pip
-    - python >=3.6
-    - numpy
+    - python {{ python_min }}
+    - setuptools >=79
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - numpy
 
 test:
   imports:
     - cma
     - cma.utilities
+    - cma.more_algorithms
+  requires:
+    - pip
+    - python {{ python_min }}
+  commands:
+    - pip check
 
 about:
   home: https://github.com/CMA-ES/pycma
